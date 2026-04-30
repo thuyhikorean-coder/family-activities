@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Khám Phá: 100+ Hoạt Động Gia Đình</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-content">
+                <h1>✨ HÀNH TRÌNH CỦA BOB LY ✨</h1>
+                <p class="subtitle">Khám phá, Học hỏi và Lớn lên cùng nhau qua những thử thách thú vị!</p>
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span class="progress-text">Đã hoàn thành: <strong id="completed-count">0</strong> / <span id="total-count">0</span></span>
+                        <span class="progress-percentage" id="progress-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="header-decor shape-1"></div>
+            <div class="header-decor shape-2"></div>
+        </header>
+
+        <main>
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">Tất cả</button>
+                <button class="filter-btn" data-filter="completed">Đã làm</button>
+                <button class="filter-btn" data-filter="pending">Chưa làm</button>
+            </div>
+
+            <div id="activities-container" class="activities-grid">
+                <!-- Data will be populated here by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for logging activity -->
+    <div id="activity-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+            <h2 id="modal-title">Tên Hoạt Động</h2>
+            <p id="modal-desc">Mô tả hoạt động</p>
+            
+            <div class="modal-form">
+                <div class="form-group">
+                    <label for="activity-date">Ngày thực hiện:</label>
+                    <input type="date" id="activity-date">
+                </div>
+                
+                <div class="form-group">
+                    <label>Người tham gia:</label>
+                    <div class="participants-list">
+                        <label class="checkbox-label"><input type="checkbox" value="Bố"> Bố</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Mẹ"> Mẹ</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Con 1"> Con lớn</label>
+                        <label class="checkbox-label"><input type="checkbox" value="Con 2"> Con nhỏ</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="activity-result">Kết quả & Cảm nghĩ (Các con ghi dấu lại nha):</label>
+                    <textarea id="activity-result" rows="4" placeholder="Hôm nay tụi con đã làm được gì? Cảm thấy thế nào?"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button id="btn-save-activity" class="btn-primary">Lưu Kỷ Niệm 📸</button>
+                    <button id="btn-uncheck-activity" class="btn-danger hidden">Hủy Đánh Dấu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
